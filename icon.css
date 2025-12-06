@@ -1,0 +1,158 @@
+/* ============================================
+   ENHANCED PROFILE PICTURE EFFECTS
+============================================ */
+
+/* Profile Card Container */
+.profile-card {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    padding: 20px;
+    background-color: rgba(21, 0, 43, 0.8);
+    border: 2px solid #5d35a1;
+    border-radius: 5px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    transition: all 0.3s ease;
+    
+}
+
+.profile-card:hover {
+    border-color: #8C00FF;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+}
+
+/* Profile Picture Container */
+.profile-pic {
+    flex-shrink: 0;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    border: 3px solid #8C00FF;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 
+        0 0 25px rgba(140, 0, 255, 0.5),
+        inset 0 0 15px rgba(140, 0, 255, 0.3);
+    transition: all 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+    cursor: pointer;
+}
+
+/* Profile Picture Image */
+.profile-pic img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: all 0.5s ease;
+    filter: brightness(1.05) saturate(1.1);
+}
+
+/* Hover Effects */
+.profile-pic:hover {
+    transform: scale(1.08);
+    box-shadow: 
+        0 0 35px rgba(140, 0, 255, 0.8),
+        0 0 50px rgba(69, 6, 147, 0.4),
+        inset 0 0 25px rgba(140, 0, 255, 0.4);
+    border-color: #d300ff;
+    animation: pulseBorder 2s infinite;
+}
+
+.profile-pic:hover img {
+    transform: scale(1.08) rotate(2deg);
+    filter: brightness(1.15) saturate(1.3) contrast(1.1);
+}
+
+/* Glow Animation */
+@keyframes pulseBorder {
+    0% {
+        box-shadow: 
+            0 0 25px rgba(140, 0, 255, 0.5),
+            0 0 40px rgba(69, 6, 147, 0.3),
+            inset 0 0 15px rgba(140, 0, 255, 0.3);
+    }
+    50% {
+        box-shadow: 
+            0 0 35px rgba(140, 0, 255, 0.8),
+            0 0 55px rgba(69, 6, 147, 0.5),
+            inset 0 0 25px rgba(140, 0, 255, 0.5);
+    }
+    100% {
+        box-shadow: 
+            0 0 25px rgba(140, 0, 255, 0.5),
+            0 0 40px rgba(69, 6, 147, 0.3),
+            inset 0 0 15px rgba(140, 0, 255, 0.3);
+    }
+}
+
+/* Profile Info Styling */
+.bioinfo ul {
+    list-style: none;
+    padding-left: 0;
+    text-align: left;
+    text-shadow: #7200d4 1px 1px 1px;
+}
+
+.bioinfo li {
+    margin: 12px 0;
+    padding: 8px 15px;
+    background: linear-gradient(90deg, 
+        rgba(21, 0, 43, 0.7) 0%, 
+        rgba(45, 0, 90, 0.5) 100%);
+    border-left: 3px solid #8C00FF;
+    border-radius: 3px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.bioinfo li::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, 
+        transparent 0%, 
+        rgba(140, 0, 255, 0.2) 50%, 
+        transparent 100%);
+    transition: left 0.5s ease;
+}
+
+.bioinfo li:hover {
+    transform: translateX(10px);
+    background: linear-gradient(90deg, 
+        rgba(69, 6, 147, 0.7) 0%, 
+        rgba(93, 53, 161, 0.5) 100%);
+    border-left: 3px solid #d300ff;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.bioinfo li:hover::before {
+    left: 100%;
+}
+
+/* For the "Click me!" message */
+.profile-pic::after {
+    content: 'Hover me!';
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #15002b;
+    color: #8C00FF;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    opacity: 0;
+    transition: opacity 0.3s ease, top 0.3s ease;
+    white-space: nowrap;
+    border: 1px solid #5d35a1;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+    pointer-events: none;
+}
+
+.profile-pic:hover::after {
+    opacity: 1;
+    top: -35px;
+}
